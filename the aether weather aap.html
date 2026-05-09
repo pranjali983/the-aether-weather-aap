@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Weather</title>
+    <style>
+        :root {
+            --bg-sunny: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            --bg-rainy: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-night: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            transition: background 1s ease;
+            background: var(--bg-sunny);
+        }
+
+        .glass-card {
+            width: 320px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+            text-align: center;
+            color: white;
+        }
+
+        .city { font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+        .temp { font-size: 5rem; font-weight: 200; margin: 10px 0; }
+        .desc { font-size: 1.1rem; margin-bottom: 30px; }
+
+        .details {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 25px;
+        }
+
+        .detail-item span { display: block; font-size: 0.8rem; opacity: 0.6; }
+        .detail-item strong { font-size: 1rem; }
+
+        .switcher {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .sw-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .sw-btn.active { background: white; }
+    </style>
+</head>
+<body id="bg">
+
+<div class="glass-card">
+    <div class="city">New York</div>
+    <div class="temp" id="temp">24°</div>
+    <div class="desc" id="desc">Golden Hour</div>
+
+    <div class="details">
+        <div class="detail-item">
+            <span>Wind</span>
+            <strong id="wind">12km/h</strong>
+        </div>
+        <div class="detail-item">
+            <span>Humidity</span>
+            <strong id="hum">45%</strong>
+        </div>
+    </div>
+
+    <div class="switcher">
+        <div class="sw-btn active" onclick="updateWeather('sunny', this)"></div>
+        <div class="sw-btn" onclick="updateWeather('rainy', this)"></div>
+        <div class="sw-btn" onclick="updateWeather('night', this)"></div>
+    </div>
+</div>
+
+<script>
+    const data = {
+        sunny: { t: '24°', d: 'Golden Hour', w: '12km/h', h: '45%', b: 'var(--bg-sunny)' },
+        rainy: { t: '18°', d: 'Rainy Day', w: '24km/h', h: '88%', b: 'var(--bg-rainy)' },
+        night: { t: '12°', d: 'Clear Night', w: '5km/h', h: '30%', b: 'var(--bg-night)' }
+    };
+
+    function updateWeather(mode, btn) {
+        const info = data[mode];
+        document.getElementById('bg').style.background = info.b;
+        document.getElementById('temp').innerText = info.t;
+        document.getElementById('desc').innerText = info.d;
+        document.getElementById('wind').innerText = info.w;
+        document.getElementById('hum').innerText = info.h;
+
+        document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
